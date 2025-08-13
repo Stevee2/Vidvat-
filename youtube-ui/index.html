@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YT Screens Clone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23ff0033'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="left">
+      <button id="menuButton" class="icon-btn" aria-label="Toggle navigation">
+        <span class="icon">≡</span>
+      </button>
+      <a class="brand" href="#/home" aria-label="Home">YT</a>
+    </div>
+
+    <div class="center search">
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search" />
+        <button class="icon-btn search-btn" aria-label="Search">
+          <span class="icon">🔍</span>
+        </button>
+      </form>
+      <button class="icon-btn mic-btn" aria-label="Voice search">
+        <span class="icon">🎤</span>
+      </button>
+    </div>
+
+    <div class="right">
+      <a class="icon-btn" href="#/upload" aria-label="Create">＋</a>
+      <a class="icon-btn" href="#/notifications" aria-label="Notifications">🔔</a>
+      <a class="avatar" href="#/channel" aria-label="Your channel">A</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="app-sidebar">
+      <nav class="nav">
+        <a class="nav-item" href="#/home">Home</a>
+        <a class="nav-item" href="#/explore">Explore</a>
+        <a class="nav-item" href="#/shorts">Shorts</a>
+        <a class="nav-item" href="#/subscriptions">Subscriptions</a>
+        <hr />
+        <a class="nav-item" href="#/library">Library</a>
+        <a class="nav-item" href="#/history">History</a>
+        <a class="nav-item" href="#/playlist">Playlists</a>
+        <a class="nav-item" href="#/watch-later">Watch later</a>
+        <a class="nav-item" href="#/liked">Liked videos</a>
+        <hr />
+        <a class="nav-item" href="#/settings">Settings</a>
+        <a class="nav-item" href="#/help">Help</a>
+        <a class="nav-item" href="#/feedback">Send feedback</a>
+      </nav>
+    </aside>
+
+    <main id="main" class="app-main">
+      <!-- Chips / filters row (visible on some pages) -->
+      <div id="chipsRow" class="chips-row" aria-label="Filters"></div>
+
+      <!-- Pages -->
+      <section id="page-home" class="page" data-route="/home">
+        <div id="homeGrid" class="video-grid"></div>
+      </section>
+
+      <section id="page-explore" class="page" data-route="/explore">
+        <h2 class="section-title">Trending</h2>
+        <div id="exploreTrending" class="video-grid"></div>
+        <h2 class="section-title">Categories</h2>
+        <div class="category-grid" id="exploreCategories"></div>
+      </section>
+
+      <section id="page-shorts" class="page" data-route="/shorts">
+        <div id="shortsFeed" class="shorts-feed"></div>
+      </section>
+
+      <section id="page-subscriptions" class="page" data-route="/subscriptions">
+        <h2 class="section-title">Latest from your subscriptions</h2>
+        <div id="subsGrid" class="video-grid"></div>
+      </section>
+
+      <section id="page-library" class="page" data-route="/library">
+        <h2 class="section-title">Recent</h2>
+        <div id="libraryRecent" class="video-grid"></div>
+        <h2 class="section-title">Playlists</h2>
+        <div id="libraryPlaylists" class="playlist-grid"></div>
+      </section>
+
+      <section id="page-history" class="page" data-route="/history">
+        <div id="historyList" class="list"></div>
+      </section>
+
+      <section id="page-watch" class="page" data-route="/watch">
+        <div class="watch-layout">
+          <div class="watch-player">
+            <div class="player">
+              <div class="player-poster">▶</div>
+            </div>
+            <h1 id="watchTitle" class="video-title"></h1>
+            <div class="video-meta">
+              <div class="channel">
+                <div class="avatar sm">A</div>
+                <div>
+                  <div class="channel-name">Channel Name</div>
+                  <div class="subscribers">1.2M subscribers</div>
+                </div>
+                <button class="btn">Subscribe</button>
+              </div>
+              <div class="actions">
+                <button class="chip">Like</button>
+                <button class="chip">Dislike</button>
+                <button class="chip">Share</button>
+                <button class="chip">Download</button>
+                <button class="chip">Clip</button>
+                <button class="chip">Save</button>
+              </div>
+            </div>
+            <div class="description" id="watchDescription"></div>
+            <div class="comments">
+              <h3>Comments</h3>
+              <div id="commentsList" class="comments-list"></div>
+            </div>
+          </div>
+          <aside class="watch-sidebar">
+            <h3>Up next</h3>
+            <div id="upNextList" class="upnext-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="page-channel" class="page" data-route="/channel">
+        <div class="channel-header">
+          <div class="banner"></div>
+          <div class="channel-row">
+            <div class="avatar lg">A</div>
+            <div class="channel-info">
+              <div class="name">Your Channel</div>
+              <div class="stats">1.2M subscribers • 312 videos</div>
+              <div class="actions">
+                <button class="btn">Customize channel</button>
+                <button class="btn alt">Manage videos</button>
+              </div>
+            </div>
+          </div>
+          <div class="tabs" id="channelTabs">
+            <button data-tab="home" class="tab active">Home</button>
+            <button data-tab="videos" class="tab">Videos</button>
+            <button data-tab="shorts" class="tab">Shorts</button>
+            <button data-tab="live" class="tab">Live</button>
+            <button data-tab="playlists" class="tab">Playlists</button>
+            <button data-tab="community" class="tab">Community</button>
+            <button data-tab="channels" class="tab">Channels</button>
+            <button data-tab="about" class="tab">About</button>
+          </div>
+        </div>
+        <div id="channelTabContent" class="tab-content"></div>
+      </section>
+
+      <section id="page-search" class="page" data-route="/search">
+        <div class="filters" id="searchFilters"></div>
+        <div id="searchResults" class="search-results"></div>
+      </section>
+
+      <section id="page-playlist" class="page" data-route="/playlist">
+        <div class="playlist-header">
+          <div class="playlist-cover">▶</div>
+          <div>
+            <h2>My Playlist</h2>
+            <div>42 videos • Updated today</div>
+            <div class="playlist-actions">
+              <button class="btn">Play all</button>
+              <button class="btn alt">Shuffle</button>
+              <button class="btn alt">Share</button>
+            </div>
+          </div>
+        </div>
+        <div id="playlistItems" class="playlist-items"></div>
+      </section>
+
+      <section id="page-notifications" class="page" data-route="/notifications">
+        <h2 class="section-title">Notifications</h2>
+        <div id="notificationsList" class="list"></div>
+      </section>
+
+      <section id="page-settings" class="page" data-route="/settings">
+        <div class="settings-layout">
+          <aside class="settings-nav">
+            <a href="#" class="active">Account</a>
+            <a href="#">Notifications</a>
+            <a href="#">Playback and performance</a>
+            <a href="#">Privacy</a>
+            <a href="#">Connected apps</a>
+            <a href="#">Billing and payments</a>
+          </aside>
+          <div class="settings-content">
+            <h2>Account</h2>
+            <div class="setting-item">
+              <div>
+                <div class="setting-title">Membership</div>
+                <div class="setting-desc">Manage your YouTube Premium membership</div>
+              </div>
+              <button class="btn">Manage</button>
+            </div>
+            <div class="setting-item">
+              <div>
+                <div class="setting-title">Your channel</div>
+                <div class="setting-desc">Customize your channel and manage content</div>
+              </div>
+              <button class="btn">Open</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-upload" class="page" data-route="/upload">
+        <div class="upload-card">
+          <div class="upload-icon">⬆</div>
+          <h2>Upload videos</h2>
+          <p>Drag and drop video files to upload</p>
+          <button class="btn">Select files</button>
+          <div class="upload-footnote">By uploading, you agree to our Terms and Community Guidelines.</div>
+        </div>
+      </section>
+
+      <section id="page-help" class="page" data-route="/help">
+        <h2 class="section-title">Help</h2>
+        <div class="list">
+          <div class="list-item">
+            <div>
+              <div class="title">Get support</div>
+              <div class="subtitle">Visit the Help Center for common issues</div>
+            </div>
+            <button class="btn">Open</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-feedback" class="page" data-route="/feedback">
+        <h2 class="section-title">Send feedback</h2>
+        <form class="feedback-form">
+          <textarea rows="6" placeholder="Describe the issue or share your ideas"></textarea>
+          <div class="row">
+            <label><input type="checkbox" checked /> Include screenshot</label>
+            <button class="btn">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="page-watch-later" class="page" data-route="/watch-later">
+        <h2 class="section-title">Watch later</h2>
+        <div id="watchLaterItems" class="playlist-items"></div>
+      </section>
+
+      <section id="page-liked" class="page" data-route="/liked">
+        <h2 class="section-title">Liked videos</h2>
+        <div id="likedItems" class="video-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./scripts.js"></script>
+</body>
+</html>
